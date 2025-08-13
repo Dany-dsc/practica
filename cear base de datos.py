@@ -144,8 +144,14 @@ cuadrocontraseña = Entry(root, show="*")
 cuadrocontraseña.grid(row=4, column=1)
 
 Label(root, text="Comentario:").grid(row=5, column=0, sticky=W)
-cuadrocomentario = Text(root, width=30, height=5)
-cuadrocomentario.grid(row=5, column=1)
+#cuadrocomentario = Text(root, width=30, height=5)
+#cuadrocomentario.grid(row=5, column=1)
+
+scroll_comentario = Scrollbar(frame_comentario, orient=VERTICAL)
+cuadrocomentario = Text(frame_comentario, width=30, height=5, yscrollcommand=scroll_comentario.set)
+
+
+scroll_comentario.config(command=cuadrocomentario.yview)
 
 Button(root, text="Crear BD", command=crear_bd).grid(row=6, column=0, pady=5)
 Button(root, text="Insertar", command=insertar_usuario).grid(row=6, column=1, pady=5)
@@ -153,6 +159,9 @@ Button(root, text="Leer", command=leer_usuario).grid(row=7, column=0, pady=5)
 Button(root, text="Actualizar", command=actualizar_usuario).grid(row=7, column=1, pady=5)
 Button(root, text="Borrar", command=borrar_usuario).grid(row=8, column=0, pady=5)
 Button(root, text="Borrar Todo", command=borrar_todos).grid(row=8, column=1, pady=5)
+
+scroll_comentario.pack(side=RIGHT, fill=Y)
+cuadrocomentario.pack(side=LEFT, fill=BOTH)
 
 root.mainloop()
 
