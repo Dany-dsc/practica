@@ -18,7 +18,7 @@ def ejecutar_sql(query, params=(), fetch=False, commit=False):
     except sqlite3.Error as e:
         messagebox.showerror("Error BD", f"Ocurrió un error en la base de datos:\n{e}")
         return None
-
+#funcion crear
 def crear_bd():
     ejecutar_sql("""
     CREATE TABLE IF NOT EXISTS usuarios (
